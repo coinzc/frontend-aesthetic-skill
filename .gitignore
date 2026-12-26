@@ -1,0 +1,22 @@
+# Local research, benchmarks, showcases & copyrighted source files (kept locally, not tracked in Git)
+00-inbox/
+01-research/
+02-knowledge-base/
+03-benchmarks/
+04-showcases/
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# Temporary / local tooling
+*.log
+*.tmp
+__pycache__/
+*.pyc
+.venv/
+node_modules/
