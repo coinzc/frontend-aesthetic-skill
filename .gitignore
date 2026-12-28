@@ -1,9 +1,10 @@
-# Local research, benchmarks, showcases & copyrighted source files (kept locally, not tracked in Git)
+# Local research, benchmarks, showcases, backups & copyrighted source files (kept locally, not tracked in Git)
 00-inbox/
 01-research/
 02-knowledge-base/
 03-benchmarks/
 04-showcases/
+05-backups/
 
 # OS / Editor artifacts
 .DS_Store

@@ -2,6 +2,28 @@
 
 记录本项目的资料入库、原则新增/修订、冲突仲裁及 Skill 版本演进。
 
+## [2.1.0] - 2026-12-28
+
+### Added — 六大世界级设计系统 Design DNA 深度融入与基因调用引擎
+- **六大标杆网站实证调研与独立拆解（`SRC-008`..`SRC-013`）**：基于活体官网 Light/Dark 实拍截图、实测计算样式与官方文档，完成 6 份独立溯源笔记并登记入库：
+  - `SRC-008` [Apple Human Interface Guidelines](./01-research/notes/SRC-008-apple-hig.md)
+  - `SRC-009` [Google Material Design 3](./01-research/notes/SRC-009-material-design-3.md)
+  - `SRC-010` [Microsoft Fluent 2](./01-research/notes/SRC-010-microsoft-fluent-2.md)
+  - `SRC-011` [IBM Carbon Design System](./01-research/notes/SRC-011-ibm-carbon.md)
+  - `SRC-012` [Atlassian Design System](./01-research/notes/SRC-012-atlassian-design-system.md)
+  - `SRC-013` [Ant Design](./01-research/notes/SRC-013-ant-design.md)
+- **横向综合与跨体系冲突仲裁**：新增 [`02-knowledge-base/design-system-dna-synthesis.md`](./02-knowledge-base/design-system-dna-synthesis.md)（十大跨项目通用设计原则 + 防“缝合怪”兼容性矩阵），在 [`01-research/conflict-log.md`](./01-research/conflict-log.md) 新增 5 项跨设计系统冲突仲裁（`CONF-017`..`CONF-021`，累计 21 项全部 `resolved`）。
+- **设计基因调用引擎与 6 套按需加载 DNA 模块**（`frontend-aesthetic-skill/` 增至 **34 个模块**，0 断链）：
+  - 新增 [`frontend-aesthetic-skill/knowledge/design-dna-engine.md`](./frontend-aesthetic-skill/knowledge/design-dna-engine.md)（十大通用律 + 情境选基因算法 + 反机械拼接硬门控）；
+  - 新增 6 套独立精简基因档案：`dna/{apple-hig,material-3,fluent-2,ibm-carbon,atlassian,ant-design}.md`（每次建页严格仅加载 `0–1` 套主基因 + 至多 `1` 项兼容微基因，零上下文膨胀）。
+- **升级前完整可回滚备份**：完整保留原版 Skill 至 [`05-backups/frontend-aesthetic-skill-v2.0.0/`](./05-backups/frontend-aesthetic-skill-v2.0.0/)。
+- **BM-07 & BM-08 跨风格双组公平隔离 A/B 实测对比**：
+  - **BM-07（暗色工程工作站 · *声脉 · SONARFIELD*）**：`v2.0.0`（[`bm07-ab-baseline-v2.0.html`](./03-benchmarks/cases/bm07-ab-baseline-v2.0.html)）vs. `v2.1.0`（[`bm07-ab-upgraded-v2.1.html`](./03-benchmarks/cases/bm07-ab-upgraded-v2.1.html)，自主选定 `Premium Technology + IBM Carbon`），总分 `44.2 → 47.8`（[`BM-07-v2.0-vs-v2.1-ab-audit.md`](./03-benchmarks/reviews/BM-07-v2.0-vs-v2.1-ab-audit.md)），反哺 Pitfall #11。
+  - **BM-08（日间明亮消费旗舰 · *晴境 · SOLIS*）**：`v2.0.0`（[`bm08-ab-baseline-v2.0.html`](./03-benchmarks/cases/bm08-ab-baseline-v2.0.html)）vs. `v2.1.0`（[`bm08-ab-upgraded-v2.1.html`](./03-benchmarks/cases/bm08-ab-upgraded-v2.1.html)，自主选定 `Organic Design + Apple HIG + Atlassian Subtle/Bold`），总分 `45.7 → 47.0`（[`BM-08-light-style-v2.0-vs-v2.1-ab-audit.md`](./03-benchmarks/reviews/BM-08-light-style-v2.0-vs-v2.1-ab-audit.md)），证实跨风格自适应分化力并反哺 Pitfall #12。
+
+### Changed
+- **升级核心路由与实现 Token**：更新 [`frontend-aesthetic-skill/SKILL.md`](./frontend-aesthetic-skill/SKILL.md) 至 **v2.1.0**（7 行 Design Brief 引入主基因、单一海拔制、同心曲率家族与单一签名表达瞬间）；增强 `implementation/{color-tokens,interactive-states,typography-tokens,layout-and-motion}.md`（补齐 Seed→Map→Alias 三层派生、三套海拔制、M3 `currentColor` State Layers、暗色亮主钮深墨反转、Atlassian `Subtle/Bold` 与 `2–4px` 微位移编排、Apple 同心圆角公式、Fluent 四态材质、Carbon `Productive/Expressive` 双模与 `body-compact`、Ant `14px/22px` 中英基线），同步升级 `references/{excellent-examples,anti-patterns}.md`、`evaluation/audit-rubric.md` 及全局已安装插件包至 **v2.1.0**。
+
 ## [2.0.0] - 2026-12-26
 
 ### Added — `frontend-aesthetic-skill` v2.0.0 架构瘦身、Product UI 补全与确定性视觉审计

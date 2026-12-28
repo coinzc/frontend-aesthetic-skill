@@ -44,7 +44,7 @@ html {
   text-wrap: balance;
 }
 
-/* Tier 3: Body Prose — constant start anchor + controlled measure */
+/* Tier 3A: Long-Form Body Prose (body-long: editorial & reading columns) */
 .t-body {
   font-family: var(--font-body);
   font-size: var(--type-body);
@@ -56,6 +56,22 @@ html {
 }
 .t-body + .t-body {
   margin-block-start: 0.75em; /* < 1 full line height keeps paragraph cohesion */
+}
+
+/* Tier 3B: Productive Compact Body (IBM Carbon / Ant Design dense cards, tables & bilingual UI) */
+.t-body-compact {
+  font-family: var(--font-body);
+  font-size: 0.875rem;        /* 14px bilingual enterprise baseline */
+  line-height: 1.57;          /* 22px (Ant Design CJK/Latin); tighten to 1.375 for single-line Latin cells (Carbon) */
+  letter-spacing: 0;
+}
+
+/* Calibrated KPI / Metric Figures (Atlassian variable weight ~650 + tabular alignment) */
+.t-metric {
+  font-family: var(--font-body);
+  font-weight: 650;           /* Falls back cleanly to 600/700 on static fonts */
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.02em;
 }
 
 /* Non-size C-level subhead (weight + ink + top breath) */

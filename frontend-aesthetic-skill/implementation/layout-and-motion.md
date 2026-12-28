@@ -11,12 +11,19 @@ Concrete CSS patterns for optical balance, overflow safety, contour decoupling, 
   padding-block: clamp(3.5rem, 7vh, 5.5rem) clamp(4.5rem, 9.5vh, 7.25rem);
 }
 
-/* Container breathing rule: outer padding > inner gap */
+/* Container breathing rule: outer padding > inner gap + Concentric Corner Nesting (Apple HIG) */
 .panel {
-  padding: 1.75rem 1.75rem 2rem;
+  --r-outer: var(--radius-card, 12px);
+  --pad-panel: 1.25rem;
+  border-radius: var(--r-outer);
+  padding: var(--pad-panel);
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.875rem;
+}
+.panel .panel-inner {
+  /* Concentric nesting keeps uniform visual wall thickness around corners */
+  border-radius: max(0px, calc(var(--r-outer) - var(--pad-panel)));
 }
 
 /* Decisive asymmetric split (never wavering 48:52) + mobile overflow safety */
@@ -60,14 +67,22 @@ Concrete CSS patterns for optical balance, overflow safety, contour decoupling, 
   scroll-snap-type: x proximity;
 }
 
-/* Perceptual glass: use strictly across heterogeneous scrolling boundaries */
+/* Four-State Material Grammar (Apple HIG + Fluent 2):
+   Solid (opaque content) | Mica (calm atmospheric shell) | Acrylic/Glass (floating controls only) | Smoke (modal scrim) */
+.surface-mica-light {
+  background:
+    radial-gradient(60% 60% at 85% 15%, oklch(0.92 0.035 var(--brand-h) / 0.35), transparent 70%),
+    var(--surface-canvas);
+}
+
+/* Perceptual glass (Acrylic / Liquid Glass): use strictly on floating nav/control bars crossing heterogeneous content */
 .surface-glass-light {
   background: oklch(0.97 0.008 var(--neutral-h) / 0.76);
-  backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.25);
   border-bottom: 1px solid oklch(0.20 0.01 var(--neutral-h) / 0.10);
 }
 
-/* Modal blurred scrim hiatus: clean 2-layer figure-ground reset */
+/* Modal blurred scrim hiatus (Smoke): clean 2-layer figure-ground reset blocking background interaction */
 .scrim-hiatus {
   background: oklch(0.12 0.01 var(--neutral-h) / 0.56);
   backdrop-filter: blur(6px);
@@ -103,24 +118,40 @@ Concrete CSS patterns for optical balance, overflow safety, contour decoupling, 
 }
 ```
 
-## 4. Scale-Coupled Motion Tokens & Overlay Reveal
+## 4. Dual-Mode & Spatial/Effect Motion Tokens + Micro-Choreography
 ```css
 :root {
-  /* Scale duration with component & container size */
-  --dur-micro:  140ms;  /* Hover, toggle, tooltip */
-  --dur-medium: 220ms;  /* Popover, tab indicator, accordion */
-  --dur-large:  340ms;  /* Modal, drawer (< 500ms anti-drag cap) */
+  /* Scale & mode-coupled durations (IBM Carbon Productive 70-110ms / Ant 100-300ms / Expressive 240-360ms) */
+  --dur-instant: 90ms;   /* Productive hover/selection snap (Carbon fast-01 / Fluent 100ms) */
+  --dur-micro:   140ms;  /* Standard toggle, inline form message, tooltip */
+  --dur-medium:  220ms;  /* Popover, tab indicator, accordion */
+  --dur-large:   340ms;  /* Modal, drawer (< 500ms anti-drag cap) */
 
-  /* Decelerating enter (damped rest), crisp accelerating exit */
-  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-exit:  cubic-bezier(0.4, 0, 1, 1);
-  --ease-move:  cubic-bezier(0.4, 0, 0.2, 1);
+  /* Productive vs. Expressive + Spatial vs. Effect split (Carbon + Material 3) */
+  --ease-productive: cubic-bezier(0.2, 0, 0.38, 0.9);   /* Zero-overshoot crisp workbenches */
+  --ease-expressive: cubic-bezier(0.4, 0.14, 0.3, 1);   /* Deliberate brand/hero transitions */
+  --ease-enter:      cubic-bezier(0.16, 1, 0.3, 1);     /* Damped deceleration */
+  --ease-exit:       cubic-bezier(0.4, 0, 1, 1);        /* Crisp accelerating departure */
+  --ease-effect:     cubic-bezier(0.2, 0, 0, 1);        /* Critical damping: NEVER overshoot opacity/color */
+  --ease-spatial:    var(--ease-enter);                 /* Override with spring ONLY in consumer/organic styles */
 }
 
-/* Subtle upward expansion for rectangular overlays */
+/* Micro-displacement inline reveal (Atlassian: restrained 2-4px shift prevents visual noise) */
+@keyframes inline-message-enter {
+  from { opacity: 0; transform: translateY(3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Subtle upward expansion for rectangular overlays (95% -> 100%, Atlassian / Gamma Motion) */
 @keyframes panel-enter {
-  from { opacity: 0; transform: translateY(6px) scale(0.97); }
+  from { opacity: 0; transform: translateY(6px) scale(0.96); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Capped list stagger (IBM Carbon: ~20ms per row, total sequence <= 500ms) */
+.stagger-item {
+  animation: inline-message-enter var(--dur-medium) var(--ease-productive) both;
+  animation-delay: min(calc(var(--i, 0) * 20ms), 240ms);
 }
 
 @media (prefers-reduced-motion: reduce) {

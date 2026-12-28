@@ -13,6 +13,8 @@ Two layers of defense: **Part A** covers non-color structural, typographic, and 
 | **AP-03** | **Sticker-Style Collaging & Raw Opacity Washout** | Floating tags/buttons over artwork pixels split visual planes; setting `opacity < 1` on text containers kills readability | **Zero exemptions** | Sync UI neutral hue & shadows to imagery; move labels below frames; use 100%-opaque text over alpha-tinted scrims or graphic transparency |
 | **AP-04** | **Homogenized Pill-Card Templates & Triple Boundary Clutter** | Wrapping every data type in identical `rounded-2xl` cards with background + border + heavy shadow creates visual bloat | Playful tactile consumer brand where soft capsule geometry is theme-wide | Match container geometry to function (hairline ledgers, flat bands, clean tables) and use **one** primary boundary cue per container |
 | **AP-05** | **Typographic Crime Cluster** | Near-twin sans pairings (`Inter` + `Roboto`), Didone hairlines at `13px`, loose `1.5` leading on `64px` headlines, centered 6-line prose, straight ASCII quotes `""` in pull-quotes | **Zero exemptions** | Max 2 contrasting families + tabular mono; tight display leading (`0.95–1.08`); flush-left `55–68ch` prose; genuine curly punctuation |
+| **AP-06** | **Design System Frankenstein Mashup** | Mixing incompatible system genes on one screen (e.g., Carbon `0px` grids + M3 `48px` bouncy pill buttons + Apple frosted glass inside dense data cards + triple elevation shadow regimes) | **Zero exemptions** | Commit in Step 1 to **1 Primary DNA + ≤ 1 compatible micro-gene**, 1 Radius Family (concentric), and 1 Elevation Regime (`design-dna-engine.md`) |
+| **AP-07** | **Dark-Mode White-on-Pastel CTA & Sticker-Crowded Media** | Pasting white button text onto dark-mode lightened pastel accents (collapses contrast `< 3:1`) or stamping labels across card artwork pixels | **Zero exemptions** | Invert lightened dark-mode fills to deep dark ink (`L ≈ 0.16–0.22`, *Material 3*); move card titles cleanly below artwork frames (*Apple HIG*) |
 
 ---
 
@@ -62,3 +64,11 @@ Every defect below **passed static code inspection** and was caught only by real
 10. **Design-System Meta-Copy Leakage & Color-Gravity Dilution (P2)**
     - *Symptom*: Footers/captions leaked raw internal notes (`OAT H84`, `multiply-blended`) into live page copy; static footer dots reused the primary CTA accent hue.
     - *Guardrail*: Write 100% authentic domain copy with zero design-system jargon, and reserve the primary focus accent exclusively for semantically linked interactive anchors.
+
+11. **Static Table Column Accent Leak & Unit/Single-Char Orphan Wrap (P2)**
+    - *Symptom*: Every row in a static specification table painted its non-interactive category label in the primary CTA accent color (diluting CTA focus gravity), while tight equal-width columns wrapped trailing units (`kHz)`, `ch)`) and single CJK characters onto lonely second lines.
+    - *Guardrail*: Keep non-interactive table category labels in calm muted neutral ink (`--ink-muted`), assign explicit column widths (`colgroup` / `grid-template-columns`) matched to data length, and bind values + units with non-breaking spaces (`16&nbsp;kHz`).
+
+12. **Native `<select>` Chrome Leak, Canvas ASCII Punctuation & Mobile Pricing Vertical Stack Bloat (P2)**
+    - *Symptom*: Custom-styled forms left the browser's raw OS black `<select>` dropdown arrow unstyled; canvas-drawn UI specimens slipped ASCII `->` instead of typographic `→`; 3-tier comparison tables stacked three tall plan header cards vertically on `390px` mobile (~700px before showing any feature rows); and multi-preset light-mode showcases defaulted to a flat cool-grey midday preset instead of their most emotionally evocative opening anchor.
+    - *Guardrail*: Always pair `appearance: none` on `<select>` with a matching custom SVG chevron and generous right padding; apply genuine punctuation (`→`, `—`, `·`) inside `<canvas>` strings as strictly as in DOM text; render mobile 3-tier pricing headers as a compact 3-column summary strip above stacked feature rows; and open multi-mood hero showcases on their warmest, highest-craft signature preset.

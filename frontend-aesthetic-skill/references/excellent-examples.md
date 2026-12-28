@@ -47,3 +47,14 @@ Study **why** each archetype below succeeds perceptually and structurally—neve
 
 - **Zero-Haze Graphic Transparency**: Crossing a `mix-blend-mode: multiply` spot-ink strip with 100%-opaque `-webkit-text-stroke` numerals delivers razor-sharp spatial overlap without the muddy contrast loss of `opacity < 1`.
 - **Zero-Sticker Curatorial Plates & Anti-Amputation Scroll**: Placing scroll indices cleanly into below-frame plaques leaves artwork pixels 100% unobstructed; calibrating horizontal scroll card width + gap so the next plate peeks `~30%–38%` mid-body signals horizontal continuity without awkward edge slicing.
+
+---
+
+## 5. Benchmark Design System DNA Patterns (Observed Across 6 Flagship Systems)
+
+- **Borderless Deference & Concentric Curvature (*Apple HIG*)**: Floating left nav directly on the unified canvas with zero sidebar box, confining expressive color exclusively to self-contained `18px` rounded category tiles with titles placed cleanly underneath, and keeping translucent glass solely in floating control layers.
+- **Tonal Containers & Inverted Dark-Mode CTA (*Material Design 3*)**: Replacing card borders/heavy shadows with subtle tinted `surfaceContainer` steps, pairing luminous lavender dark-mode CTAs (`rgb(159,134,255)`) with deep dark ink (`rgb(26,0,86)`), driving all hover/press states uniformly from `currentColor` (`8%/10%/16%`), and mounting a direct `||` pause control on looping hero media.
+- **80/20 Calm + Whisper-Soft Mica Signature (*Microsoft Fluent 2*)**: Keeping 90% of chrome disciplined (`4px/8px` neutral calm) while letting a single monospace chromatic phrase (`{ideas}`) and a 6%–10% pastel Mica atmospheric glow behind monumental stacked typography carry unmistakable warmth.
+- **Productive vs. Expressive Architectural Contrast (*IBM Carbon*)**: Isolating razor-sharp `0px` alternating light slabs (`#fff ↔ #f4f4f4`) and `70ms` Productive controls from an Expressive brand hero pairing `187px` extra-light `IBM Plex Serif` (`200`) over deep architectural cobalt—proving one super-family can span both industrial precision and editorial drama.
+- **Structured Warmth & `2px` Micro-Choreography (*Atlassian Design System*)**: Pairing `Subtle` vs. `Bold` semantic emphasis across four physical planes (`Sunken / Default / Raised / Overlay`), tuning numeric metrics to intermediate variable weight `653`, and animating inline form feedback with a barely-there `2px` slide (`150ms`) instead of jarring jumps.
+- **Live Interactive UI Specimen as Hero Proof (*Ant Design*)**: Replacing generic decorative 3D marketing blobs on a software site with a curated, tactile interactive component showcase framed on a soft ice-tinted studio plate (`#f5f8ff`), anchored by `14px/22px` bilingual CJK+Latin rhythm and Seed→Map→Alias token derivation.

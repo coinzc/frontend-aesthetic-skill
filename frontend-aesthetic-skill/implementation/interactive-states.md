@@ -75,20 +75,54 @@ Each semantic status provides four paired roles (`subtle` surface, `border`, `in
 ## 2. Interactive Control State Matrix
 
 ```css
-/* Keyboard focus ring: dual-halo ensures >= 3:1 contrast on any surface */
+/* Keyboard focus ring: dual-ring inset halo ensures >= 3:1 contrast on any surface (IBM Carbon + WCAG) */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px var(--focus-ring-offset);
 }
 
-/* Tactile button & input baseline (meet touch/pointer hit-target minimums) */
+/* Foreground-derived State Layers (Material 3): uniform tactile feedback across any ground */
+:root {
+  --state-hover-alpha: 8%;
+  --state-focus-alpha: 10%;
+  --state-press-alpha: 12%;
+  --state-drag-alpha:  16%;
+}
+.interactive-surface:hover:not(:disabled) {
+  background-image: linear-gradient(
+    color-mix(in oklch, currentColor var(--state-hover-alpha), transparent),
+    color-mix(in oklch, currentColor var(--state-hover-alpha), transparent)
+  );
+}
+.interactive-surface:active:not(:disabled) {
+  background-image: linear-gradient(
+    color-mix(in oklch, currentColor var(--state-press-alpha), transparent),
+    color-mix(in oklch, currentColor var(--state-press-alpha), transparent)
+  );
+}
+
+/* Dark-mode lightened accent guard (Material 3): pair pastel/luminous accents with dark ink, never white */
+[data-theme="dark"] .btn-accent-luminous {
+  background: oklch(0.74 0.14 var(--brand-h));
+  color: oklch(0.18 0.06 var(--brand-h)); /* >= 7:1 contrast */
+}
+
+/* Subtle vs. Bold emphasis tokens (Atlassian): keep persistent banners/tags subtle; reserve bold for CTAs/alerts */
+.tag-subtle {
+  background: var(--status-info-subtle);
+  color: var(--status-info-ink);
+  border: 1px solid transparent;
+}
+
+/* Tactile button & input baseline (meet touch/pointer hit-target minimums; optional 2px micro-ledge per Ant Design) */
 .control-btn {
   min-height: 2.125rem; /* 34px desktop; bump to 44px on coarse pointer */
   padding-inline: 0.875rem;
-  transition: background-color var(--dur-micro) var(--ease-enter),
-              border-color var(--dur-micro) var(--ease-enter),
-              transform 90ms var(--ease-enter);
+  box-shadow: 0 2px 0 oklch(0.18 0.02 var(--neutral-h) / 0.04);
+  transition: background-color var(--dur-micro) var(--ease-effect),
+              border-color var(--dur-micro) var(--ease-effect),
+              transform 90ms var(--ease-spatial);
 }
 @media (pointer: coarse) {
   .control-btn, .control-input { min-height: 2.75rem; } /* 44px mobile touch target */
